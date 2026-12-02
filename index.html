@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>維倫人設產生器｜Verlen Persona Maker</title>
+<meta name="description" content="河鐘學院四年級生的人設產生器：一鍵抽選，也能自己填。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110E; --panel:#1C1814; --panel2:#231E18; --gold:#C9A46A; --gold-d:#8C7148;
+  --text:#EDE6DA; --gray:#A89E90; --gray2:#7A7268;
+  --paper:#E9DCC0; --ink:#3A2C1C; --ink2:#6B5638;
+}
+*{box-sizing:border-box}
+html{scrollbar-width:thin;scrollbar-color:var(--gold-d) var(--bg)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:4px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/26px "EB Garamond","Noto Serif TC",serif;min-height:100vh;
+  background-image:radial-gradient(ellipse at 50% 0,rgba(201,164,106,.10),transparent 60%)}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 40px}
+header{text-align:center;margin-bottom:24px;position:relative}
+h1{font-weight:600;font-size:30px;line-height:40px;margin:0;color:var(--gold);letter-spacing:2px}
+.sub{color:var(--gray);font-style:italic;margin:4px 0 0;font-size:16px;line-height:24px}
+.intro{color:var(--gray);font-size:15px;line-height:24px;margin:12px auto 0;max-width:560px}
+.intro p{margin:0 0 6px}
+.intro ol{display:inline-block;text-align:left;margin:0;padding-left:1.6em}
+.intro li{margin:2px 0;padding-left:.2em}
+.intro li::marker{color:var(--gold)}
+.intro b{color:#C98B6A;font-weight:400}
+.lang{position:absolute;right:0;top:0;background:transparent;border:1px solid var(--gold-d);color:var(--gold);
+  font:inherit;font-size:14px;line-height:20px;padding:4px 12px;border-radius:14px;cursor:pointer}
+.lang:hover{border-color:var(--gold)}
+.links{position:absolute;right:0;top:46px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:7px;min-width:9.5em;justify-content:center;text-decoration:none;
+  color:#1B140C;background:linear-gradient(180deg,#E6C68F,#C9A46A);border:1px solid #E8CF9F;border-radius:8px;
+  font-size:14px;font-weight:600;line-height:20px;padding:6px 12px;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s,filter .15s}
+.links a:hover,.links a:focus-visible{outline:none;filter:brightness(1.08);transform:translateY(-1px)}
+.links svg{width:15px;height:15px;flex:none}
+.links svg.out{width:13px;height:13px;opacity:.8}
+.btn.link svg{width:16px;height:16px;flex:none}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold-d),transparent);margin:16px auto 0;max-width:420px}
+
+.bar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#1B140C;border:0;border-radius:20px;
+  font:inherit;font-weight:600;font-size:16px;line-height:24px;padding:8px 20px;cursor:pointer}
+.btn:hover{background:#D8B57C}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-d)}
+.btn.ghost:hover{border-color:var(--gold)}
+.btn svg{width:18px;height:18px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:var(--panel);border:1px solid #3A3024;border-radius:10px;padding:16px 18px}
+.sec{margin:0 0 6px;padding:12px 0 4px;border-top:1px dashed #3A3024}
+.sec:first-child{border-top:0;padding-top:0}
+.sec h2{margin:0 0 8px;font-size:15px;line-height:22px;color:var(--gold);font-weight:600;letter-spacing:1px}
+.sec h2 span{color:var(--gray2);font-style:italic;font-weight:400;margin-left:8px}
+.row{display:grid;grid-template-columns:84px minmax(0,1fr) 32px 32px;gap:6px;align-items:center;margin:0 0 8px}
+.row label{color:var(--gray);font-size:14px;line-height:20px}
+.row label b{color:#C98B6A;font-weight:400;margin-left:2px}
+.row input,.row select,.row textarea{width:100%;background:var(--panel2);border:1px solid #3A3024;color:var(--text);border-radius:6px;
+  font:inherit;font-size:15px;line-height:22px;padding:5px 9px;min-width:0}
+.row select{appearance:none;-webkit-appearance:none;padding-right:26px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 14px,calc(100% - 9px) 14px;background-size:5px 5px;background-repeat:no-repeat}
+.row.miss input,.row.miss select{border-color:#C98B6A;background:rgba(201,139,106,.08)}
+.toast.warn{background:#C98B6A}
+.row textarea{resize:none;overflow:hidden;display:block}
+.row:has(textarea){align-items:start}
+.row input:focus,.row select:focus,.row textarea:focus{outline:none;border-color:var(--gold-d)}
+.row textarea::placeholder,.row input::placeholder{color:var(--gray2)}
+.row input[readonly]{color:var(--gray);background:transparent}
+.ic{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;background:transparent;
+  border:1px solid #3A3024;border-radius:6px;color:var(--gray);cursor:pointer;padding:0}
+.ic:hover{color:var(--gold);border-color:var(--gold-d)}
+.ic svg{width:18px;height:18px}
+.ic.on{color:#1B140C;background:var(--gold);border-color:var(--gold)}
+.ic.blank{visibility:hidden}
+.hint{color:var(--gray2);font-size:13px;line-height:20px;margin:-2px 0 8px 90px}
+
+.out{position:sticky;top:16px}
+.card{background:var(--paper);color:var(--ink);border-radius:8px;padding:18px 20px 16px;border:1px solid #CDB98F;
+  box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--gold-d)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #CDB98F;padding-bottom:8px;margin-bottom:10px}
+.card-top b{font-size:17px;line-height:24px}
+.card-top i{color:var(--ink2);font-size:14px;line-height:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#F4EAD4;border:1px solid #CDB98F;border-radius:14px;
+  padding:3px 6px 3px 12px;font-size:14px;line-height:20px;max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{background:transparent;border:0;color:var(--ink2);cursor:pointer;padding:2px;display:inline-flex}
+.chip button:hover{color:var(--ink)}
+.chip svg{width:16px;height:16px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15px;line-height:25px;color:var(--ink);
+  max-height:520px;overflow:auto}
+.card-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.card-foot .btn{background:var(--ink);color:var(--paper)}
+.card-foot .btn:hover{background:#4D3B26}
+.note{color:var(--gray2);font-size:13px;line-height:20px;margin:12px 4px 0}
+footer{text-align:center;color:var(--gray2);font-size:13px;line-height:20px;margin-top:32px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#1B140C;
+  padding:6px 16px;border-radius:16px;font-size:14px;line-height:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr}
+  .out{position:static}
+  pre{max-height:none}
+}
+@media (max-width:480px){
+  .wrap{padding:24px 12px 32px}
+  h1{font-size:24px;line-height:32px}
+  .lang{position:absolute;right:0;top:0}
+  .links{position:static;flex-direction:row;align-self:flex-start;margin-bottom:16px}
+  .links a{min-width:0;padding:5px 10px;font-size:13px}
+  header{display:flex;flex-direction:column;align-items:center}
+  .row{grid-template-columns:64px minmax(0,1fr) 30px 30px;gap:5px}
+  .ic{width:30px;height:30px}
+  .hint{margin-left:0}
+  .panel{padding:14px 12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <nav class="links">
+      <a data-l="site" href="https://bells-of-verlen.carrd.co" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path stroke-linejoin="round" d="M12.79 5.97 L14.67 6.23 L14.67 9.77 L12.79 10.03 L12.82 9.95 L13.97 11.47 L11.47 13.97 L9.95 12.82 L10.03 12.79 L9.77 14.67 L6.23 14.67 L5.97 12.79 L6.05 12.82 L4.53 13.97 L2.03 11.47 L3.18 9.95 L3.21 10.03 L1.33 9.77 L1.33 6.23 L3.21 5.97 L3.18 6.05 L2.03 4.53 L4.53 2.03 L6.05 3.18 L5.97 3.21 L6.23 1.33 L9.77 1.33 L10.03 3.21 L9.95 3.18 L11.47 2.03 L13.97 4.53 L12.82 6.05Z"/><circle cx="8" cy="8" r="2"/></svg><span></span><svg class="out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path stroke-linejoin="round" d="M7 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9"/><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5 7.5 8.5"/></svg></a>
+      <a data-l="shop" href="https://eu-workshop.carrd.co" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2.5 6.5h11v7h-11z"/><path d="M2 6.5 8 2.5l6 4"/><path d="M6.5 13.5v-4h3v4"/></svg><span></span><svg class="out" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path stroke-linejoin="round" d="M7 3H4a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9"/><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5 7.5 8.5"/></svg></a>
+    </nav>
+    <button class="lang" id="lang" type="button">EN</button>
+    <h1 id="t-title"></h1>
+    <p class="sub" id="t-sub"></p>
+    <div class="intro" id="t-intro"></div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="bar">
+    <button class="btn" id="rollAll" type="button"></button>
+    <button class="btn ghost" id="clearAll" type="button"></button>
+  </div>
+
+  <div class="grid">
+    <div class="panel" id="form"></div>
+    <div class="out">
+      <div class="card">
+        <div class="card-top"><b id="t-card"></b><i id="t-card2"></i></div>
+        <div class="chips" id="chips"></div>
+        <pre id="preview"></pre>
+        <div class="card-foot"><button class="btn" id="copyDesc" type="button"></button></div>
+      </div>
+      <p class="note" id="t-note"></p>
+    </div>
+  </div>
+
+  <footer>© EuDDDDD @shuk3.3</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- icons ---------- */
+var ICON={
+  dice:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  unlock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>'
+};
+
+/* ---------- interface text ---------- */
+var UI={
+  zh:{title:'✦ 維倫人設產生器 ✦',sub:'— Verlen Persona Maker',
+    intro:['你是河鐘學院的四年級生，也是格雷・韋恩的青梅竹馬。','每一欄都能抽選，也能自己改寫。','鎖上的欄位，按「全部抽選」時不會變。','標 * 的欄位必填；其他欄位留空或刪掉，就不會寫進人設。'],
+    need:'請先填寫：',
+    rollAll:'全部抽選',clear:'清空',card:'人設預覽',card2:'可直接貼進 Melting AI',copyDesc:'複製描述',
+    note:'Melting 的「名稱」「性別」各自是一個欄位，按上方小標籤就能分開複製；其餘內容貼進「描述」。',
+    copied:'已複製',dice:'抽選這一欄',lock:'鎖住這一欄',name:'名稱',gender:'性別',random:'（隨機）',
+    sec:{basic:'基本資料',looks:'外貌',heart:'個性與喜好',school:'學院生活',bond:'背景與回憶'},
+    secEn:{basic:'Basics',looks:'Looks',heart:'Personality',school:'Academy',bond:'Background'},
+    lab:{name:'名稱',nick:'暱稱',gender:'性別',age:'年齡',status:'身份',family:'家業',height:'身高',hair:'頭髮',eyes:'眼睛',skin:'膚色',build:'體型',mark:'特徵',
+      traits:'個性',likes:'喜歡',dislikes:'討厭',scent:'氣味',dept:'科系',club:'社團',clubOwn:'自訂社團',electives:'選修',watch:'懷錶',home:'住處',work:'打工',study:'學業',memory:'回憶',other:'其他'},
+    ph:{name:'例：奧布里・霍克',nick:'選填',family:'選填',mark:'選填，例：左眼下一顆淚痣',watch:'選填，懷錶的外觀與帶法',memory:'選填，和格雷的共同回憶',home:'選填',work:'選填',study:'選填',electives:'六門選兩門，也可以不選',clubOwn:'寫下社團名稱，例：擊劍社',other:'選填，想補充的設定都可以寫'},
+    hint:{watch:'懷錶是和格雷成對的慢錶，這一點固定保留。',other:'例：家人或兄弟姊妹、怕高或怕水、會拉小提琴、和某位角色的關係、口頭禪。'},
+    out:{age:'年齡',nick:'暱稱',gender:'性別',status:'身份',looks:'外貌',traits:'個性',likes:'喜歡',dislikes:'討厭',scent:'氣味',dept:'科系',club:'社團與選修',watch:'懷錶',bg:'背景',work:'打工',memory:'與格雷的共同回憶',other:'其他'},
+    fam:'家業是',deptPre:'河鐘學院四年級；',watchPre:'與格雷成對的慢錶',memPre:'與格雷的共同回憶：',cm:'公分',noElective:'不選修',
+    sep:'、',semi:'；',end:''},
+  en:{title:'✦ Verlen Persona Maker ✦',sub:'— 維倫人設產生器',
+    intro:['You are a fourth-year at Riverbell Academy and Grey Wayne’s childhood friend.','Roll any line or write your own.','Locked lines stay put when you roll everything.','Fields marked * are required; any other field left empty is simply left out of the persona.'],
+    need:'Please fill in: ',
+    rollAll:'Roll everything',clear:'Clear',card:'Preview',card2:'Ready to paste into Melting AI',copyDesc:'Copy description',
+    note:'Melting AI keeps Name and Gender in their own fields; tap the small tags above to copy them separately, and paste the rest into Description.',
+    copied:'Copied',dice:'Roll this line',lock:'Lock this line',name:'Name',gender:'Gender',random:'(random)',
+    sec:{basic:'Basics',looks:'Looks',heart:'Personality',school:'Academy',bond:'Background'},
+    secEn:{basic:'基本資料',looks:'外貌',heart:'個性與喜好',school:'學院生活',bond:'背景與回憶'},
+    lab:{name:'Name',nick:'Nickname',gender:'Gender',age:'Age',status:'Status',family:'Family',height:'Height',hair:'Hair',eyes:'Eyes',skin:'Skin',build:'Build',mark:'Feature',
+      traits:'Personality',likes:'Likes',dislikes:'Dislikes',scent:'Scent',dept:'Department',club:'Club',clubOwn:'Your club',electives:'Electives',watch:'Watch',home:'Lives',work:'Job',study:'Studies',memory:'Memory',other:'Other'},
+    ph:{name:'e.g. Aubrey Hawke',nick:'Optional',family:'Optional',mark:'Optional, e.g. a beauty mark under the left eye',watch:'Optional: how the watch looks and how you carry it',memory:'Optional: a memory shared with Grey',home:'Optional',work:'Optional',study:'Optional',electives:'Two of six, or none',clubOwn:'Name your club, e.g. Fencing Club',other:'Optional: anything else you want to add'},
+    hint:{watch:'The watch is always the slow one paired with Grey’s.',other:'e.g. family or siblings, a fear of heights or water, playing the violin, a tie to another character, a catchphrase.'},
+    out:{age:'Age',nick:'Nickname',gender:'Gender',status:'Status',looks:'Looks',traits:'Personality',likes:'Likes',dislikes:'Dislikes',scent:'Scent',dept:'Department',club:'Club & electives',watch:'Pocket watch',bg:'Background',work:'Job',memory:'Shared memory with Grey',other:'Other'},
+    fam:'family trade: ',deptPre:'fourth-year at Riverbell Academy; ',watchPre:'the slow watch paired with Grey’s',memPre:'a memory shared with Grey: ',cm:' cm',noElective:'no electives',
+    sep:', ',semi:'; ',end:''}
+};
+
+/* ---------- pools: [中文, English] ---------- */
+var P={
+  gender:[['男','Male'],['女','Female'],['不指定','Unspecified']],
+  status:[['平民','Commoner'],['富家','Wealthy family']],
+  dept:[['工程科','Engineering'],['商務科','Commerce'],['航運測繪科','Navigation & Surveying'],['人文科','Humanities']],
+  given:{
+    m:[['奧布里','Aubrey','小奧','Aub'],['艾略特','Elliot','艾略','Eli'],['朱利安','Julian','朱爾','Jules'],['菲利克斯','Felix','菲爾','Fel'],['奧利佛','Oliver','奧利','Ollie'],['勞倫斯','Laurence','勞瑞','Laurie'],['賽拉斯','Silas','小賽','Si'],['亞瑟','Arthur','亞提','Artie'],['塞德里克','Cedric','塞德','Ced'],['路西安','Lucian','路克','Luc'],['魯珀特','Rupert','魯伯','Rupe'],['湯瑪士','Thomas','湯米','Tom'],['班乃迪克','Benedict','班尼','Ben'],['芬恩','Finn','小芬','Finny']],
+    f:[['克拉拉','Clara','克拉','Clare'],['艾莉諾','Eleanor','諾拉','Nora'],['艾瑞絲','Iris','艾絲','Isa'],['碧翠絲','Beatrice','碧兒','Bea'],['哈莉葉','Harriet','哈蒂','Hattie'],['羅莎琳','Rosalind','羅茜','Rosie'],['薇薇安','Vivian','薇薇','Viv'],['伊莫珍','Imogen','伊莫','Immy'],['莉蒂亞','Lydia','莉蒂','Liddy'],['賽西莉','Cecily','西西','Cissy'],['芙蘿倫斯','Florence','芙蘿','Flo'],['愛德蕾','Adelaide','愛蒂','Addie'],['瑪蒂達','Matilda','蒂妲','Tilly'],['奧黛莉','Audrey','奧黛','Audie']],
+    n:[['艾利斯','Ellis','艾利','El'],['羅賓','Robin','小羅','Rob'],['昆恩','Quinn','小昆','Quin'],['摩根','Morgan','摩摩','Mo'],['艾佛瑞','Avery','艾芙','Ave'],['賽吉','Sage','小賽','Sage'],['朗恩','Rowe','朗朗','Ro'],['里斯','Rhys','小里','Rhys']]
+  },
+  /* playful sound-alike nicknames, by given name: [中文, English] */
+  pun:{'奧布里':[['布丁','Pudding']],'艾略特':[['略略','Lolly']],'朱利安':[['豬豬','Piggy']],'菲利克斯':[['肥肥','Chubs']],
+    '奧利佛':[['奧利奧','Oreo']],'勞倫斯':[['撈撈','Scoop']],'賽拉斯':[['沙拉','Salad']],'亞瑟':[['鴨鴨','Ducky']],
+    '塞德里克':[['塞車','Traffic Jam']],'路西安':[['路痴','Lost Again']],'魯珀特':[['滷蛋','Egg']],'湯瑪士':[['湯圓','Dumpling']],
+    '班乃迪克':[['班長','Monitor']],'芬恩':[['粉粉','Pinky']],
+    '克拉拉':[['可樂','Cola']],'艾莉諾':[['梨子','Pear']],'艾瑞絲':[['瑞士捲','Swiss Roll']],'碧翠絲':[['碧螺春','Green Tea']],
+    '哈莉葉':[['哈密瓜','Melon']],'羅莎琳':[['蘿蔔','Radish']],'薇薇安':[['維他命','Vitamin']],'伊莫珍':[['珍珠','Boba']],
+    '莉蒂亞':[['荔枝','Lychee']],'賽西莉':[['西瓜','Watermelon']],'芙蘿倫斯':[['福福','Lucky']],'愛德蕾':[['蕾絲','Lacy']],
+    '瑪蒂達':[['馬蹄','Horseshoe']],'奧黛莉':[['歐蕾','Latte']],
+    '艾利斯':[['愛麗絲','Alice']],'羅賓':[['羅賓漢','Robin Hood']],'昆恩':[['昆蟲','Bug']],'摩根':[['蘑菇','Mushroom']],
+    '艾佛瑞':[['愛吠','Barky']],'賽吉':[['吉祥物','Mascot']],'朗恩':[['浪浪','Stray']],'里斯':[['栗子','Chestnut']]},
+  surname:[['霍克','Hawke'],['艾許比','Ashby'],['布萊克伍德','Blackwood'],['溫特','Winter'],['卡佛','Carver'],['雷恩斯','Raines'],['芬奇','Finch'],['哈洛','Harlow'],['默瑟','Mercer'],['普雷斯考特','Prescott'],['洛克','Locke'],['格蘭特','Grant'],['費爾法克斯','Fairfax'],['蘭斯頓','Langston'],['克羅夫特','Croft'],['惠特摩','Whitmore'],['艾佛頓','Everton'],['桑頓','Thornton'],['貝爾','Bell'],['柯林伍德','Collingwood']],
+  family:{
+    c:[['老城的麵包坊','a bakery in the old town'],['墨水街的印刷坊','a print shop on Ink Street'],['碼頭做工','dock work at Long Quay'],['河岸市集的花攤','a flower stall at the Riverside Market'],['河岸市集的魚攤','a fish stall at the Riverside Market'],['舊貨街的雜貨鋪','a junk shop on Curio Street'],['鐘錶匠巷的手工鞋舖','a cobbler’s shop on Clockmakers’ Lane'],['齒輪灣的工坊技工','mill mechanics in Gear Bay'],['渡輪船夫','running the ferry'],['老城的小裁縫舖','a small tailor’s shop in the old town'],['老茶館的帳房','keeping the books at the Old Teahouse'],['送報與信差','paper rounds and errands']],
+    r:[['新城的量產工坊','a factory in the new town'],['老字號的茶葉商行','an old tea-trading house'],['香料進口商行','a spice-import house'],['航運生意','a shipping business'],['新城的私人銀行','a private bank in the new town'],['報社股東','shares in a newspaper'],['高地的地產','land on the heights'],['鐵路支線的投資','an investment in the railway branch line'],['蒸汽電車公司','the steam tram company'],['老城的珠寶行','a jewelers’ house in the old town']]
+  },
+  hairStyle:{
+    m:[['{c}微亂短髮','short, slightly messy'],['往後梳的{c}短髮','slicked-back'],['及耳的{c}微捲髮','ear-length, softly curled'],['俐落的{c}短髮','neatly cropped'],['在頸後綁成小馬尾的{c}半長髮','half-long, tied in a small ponytail at the nape'],['瀏海略長的{c}側分短髮','side-parted, with a longish fringe'],['蓬鬆的{c}捲髮','fluffy, curly']],
+    f:[['及腰的{c}長直髮','waist-length, straight'],['盤成低髻的{c}長髮','pinned in a low bun'],['蓬鬆的{c}長捲髮','long and fluffy, curly'],['{c}齊肩髮','shoulder-length'],['編成麻花辮的{c}長髮','in a single braid'],['俐落的{c}短髮','short and neat'],['繫著緞帶的{c}半紮長髮','half-up with a ribbon']]
+  },
+  hairColor:[['栗棕色','chestnut'],['深黑色','jet-black'],['蜂蜜金色','honey-blond'],['亞麻色','flaxen'],['赤褐色','auburn'],['灰棕色','ash-brown'],['淺金色','pale gold'],['墨藍黑色','blue-black'],['焦糖棕色','caramel-brown'],['深褐色','dark brown']],
+  eyes:[['灰綠色','grey-green'],['淺褐色','light brown'],['藍灰色','blue-grey'],['深藍色','deep blue'],['榛色','hazel'],['黑褐色','dark brown'],['湖綠色','lake-green'],['淺灰色','pale grey'],['紫灰色','violet-grey']],
+  skin:[['白皙','fair'],['象牙色','ivory'],['健康的小麥色','sun-browned'],['微黑','olive'],['帶點雀斑的白皙','fair and freckled'],['溫暖的淺棕色','warm light-brown']],
+  build:{
+    m:[['纖瘦','slim'],['勻稱','well-proportioned'],['結實','solid'],['高挑','tall and lean'],['肩寬','broad-shouldered'],['略帶圓潤','a little soft']],
+    f:[['纖瘦','slim'],['勻稱','well-proportioned'],['高挑','tall and lean'],['嬌小','petite'],['豐腴','curvy'],['結實','athletic']]
+  },
+  mark:[['左眼下一顆淚痣','a beauty mark under the left eye'],['右手腕一道淡淡的舊疤','a faint old scar on the right wrist'],['笑起來有一邊酒窩','a dimple on one side when smiling'],['指尖常沾著墨水','ink often on the fingertips'],['戴一副玳瑁框眼鏡','tortoiseshell spectacles'],['耳垂上一顆小痣','a small mole on one earlobe'],['頸側一枚小小的胎記','a small birthmark on the side of the neck'],['左邊眉尾一道小疤','a tiny scar at the end of the left eyebrow'],['鼻樑上一點雀斑','a dusting of freckles across the nose'],['','']],
+  trait:[['好奇心旺盛','endlessly curious'],['慢熱但真誠','slow to warm up but sincere'],['嘴硬心軟','sharp-tongued but soft-hearted'],['爽朗愛笑','cheerful and quick to laugh'],['冷靜理性','calm and rational'],['浪漫愛幻想','romantic and dreamy'],['認真到有點固執','earnest to the point of stubborn'],['散漫隨性','easygoing and a little scattered'],['細心體貼','attentive and considerate'],['好勝不服輸','competitive and hates to lose'],['溫吞','unhurried'],['直率不拐彎','blunt and straightforward'],['怕麻煩卻放不下別人','hates fuss yet can’t leave anyone alone'],['愛逞強','too proud to ask for help'],['安靜愛觀察','quiet and observant'],['點子多又坐不住','full of ideas and restless'],['愛操心','a born worrier'],['樂觀過頭','optimistic to a fault'],['毒舌但心善','sharp-tongued but kind'],['有點迷糊','a little absent-minded'],['愛面子','proud of appearances'],['正義感強','strong sense of justice'],['愛開玩笑','loves a joke'],['獨立自主','fiercely independent'],['黏人','clingy with friends'],['膽小卻好奇','timid yet curious'],['講究規矩','a stickler for rules'],['隨遇而安','takes life as it comes'],['自尊心強','proud and self-respecting'],['愛管閒事','can’t stay out of others’ business'],['天然呆','charmingly oblivious'],['精打細算','careful with every coin'],['念舊','sentimental about the past'],['冒失','impulsive and clumsy'],['情緒寫在臉上','wears every feeling on the face'],['嘴甜會說話','sweet-talking and charming']],
+  quirk:[['緊張時會轉筆','spins a pen when nervous'],['想事情時咬著嘴唇','bites a lip when thinking'],['說謊會摸耳朵','touches an ear when lying'],['習慣把書頁折角','dog-ears book pages'],['愛哼走調的歌','hums off-key tunes'],['收集電車票與郵票','collects tram tickets and stamps'],['一緊張就話多','talks too much when nervous'],['走路總是很快','always walks fast'],['口袋裡常塞著糖','always has sweets in a pocket'],['會在書頁邊寫評語','scribbles notes in book margins'],['雨天會望著窗外發呆','daydreams at the window on rainy days'],['紅茶一定加三顆糖','takes three sugars in tea, always'],['記不住人名','can never remember names'],['隨身帶著小筆記本','carries a little notebook everywhere'],['看到貓就停下腳步','stops for every cat'],['說話愛引用書裡的句子','quotes books in conversation'],['睡著了會說夢話','talks in sleep'],['坐不住時會抖腳','jiggles a foot when restless']],
+  prefs:[['熱可可','hot cocoa'],['紅茶','black tea'],['黑咖啡','black coffee'],['葡萄酒','wine'],['黑啤酒','stout'],['威士忌','whisky'],['菸斗的菸草味','pipe tobacco'],['雪茄','cigars'],['蜜糖齒輪的司康','scones from Honey Gear'],['甜點','sweets'],['甘草糖','licorice'],['辣味菜餚','spicy food'],['酸黃瓜','pickles'],['燉牛肉','beef stew'],['魚','fish'],['雨天','rainy days'],['打雷','thunderstorms'],['夏天','summer'],['下雪的冬天','snowy winters'],['清晨','early mornings'],['熬夜','late nights'],['夜空與星星','the night sky'],['舊地圖','old maps'],['光影館的默片','silent films at Lumière Hall'],['歌劇','opera'],['舞會','balls and dances'],['下棋','chess'],['紙牌遊戲','card games'],['賽船','boat races'],['擊劍','fencing'],['素描','sketching'],['詩','poetry'],['冒險小說','adventure novels'],['報紙社論','newspaper editorials'],['手寫信','handwritten letters'],['沿河散步','walks by the river'],['貓','cats'],['狗','dogs'],['鳥','birds'],['蟲子','bugs'],['人群','crowds'],['熱鬧的市集','busy markets'],['安靜的圖書館','quiet libraries'],['擁擠的電車','crowded trams'],['機械小玩意','mechanical gadgets'],['汽笛聲','steam whistles'],['煤煙味','coal smoke'],['濃烈的香水','strong perfume'],['數學','mathematics'],['壓花與植物標本','pressed flowers'],['逛舊貨街','browsing Curio Street'],['鐘聲','bells']],
+  scent:[['薰衣草香皂','lavender soap'],['檸檬與紙張','lemon and paper'],['肉桂','cinnamon'],['雨後青草','grass after rain'],['杏仁皂','almond soap'],['柑橘','citrus'],['玫瑰水','rosewater'],['薄荷','mint'],['烤麵包','fresh bread'],['紅茶葉','tea leaves'],['蜂蠟','beeswax'],['橙花','orange blossom'],['機油','machine oil'],['淡淡的煤煙','a trace of coal smoke'],['菸草','tobacco'],['皮革','leather'],['墨水與舊紙','ink and old paper'],['松香','rosin'],['雪松木','cedarwood'],['烘焙咖啡豆','roasted coffee'],['河水與潮濕的石頭','river water and damp stone'],['蒸汽與熱鐵','steam and hot iron'],['火漆','sealing wax'],['丁香與香料','cloves and spice'],['葡萄酒','red wine'],['羊毛與雨水','wet wool'],['黃銅','brass'],['印刷油墨','printer’s ink']],
+  club:[['文學社','Literary Society'],['辯論社','Debate Club'],['划船社','Rowing Club'],['自訂社團','My own club'],['不參加社團','No club']],
+  clubIdea:[['擊劍社','Fencing Club'],['攝影社','Photography Club'],['機械研究社','Mechanics Club'],['合唱團','Choir'],['天文社','Astronomy Club']],
+  elective:[['音樂','Music'],['繪畫','Painting'],['舞蹈','Dance'],['擊劍','Fencing'],['攝影','Photography'],['演說','Public Speaking']],
+  watch:[['銀殼背面刻著兩人的姓名縮寫，繫深綠細鏈收在外套內袋','a silver case engraved with both your initials, on a dark green chain in an inner coat pocket'],['黃銅殼磨得發亮，用黑緞帶掛在背心口袋','a brass case polished bright, hung from a waistcoat pocket on a black ribbon'],['錶蓋內側夾著一張褪色的小紙條','a faded slip of paper tucked inside the lid'],['錶面有一道細小的刮痕，一直捨不得修','a fine scratch across the glass you never had the heart to fix'],['掛在頸間的細鏈上，貼著胸口','on a thin chain around your neck, close to your heart'],['收在自己縫的深藍皮套裡','kept in a dark blue leather pouch you stitched yourself'],['錶鏈上掛著一顆小小的黃銅齒輪','a tiny brass gear hanging from its chain']],
+  home:{
+    c:[['住在老城石屋的家中','lives at home in a stone house in the old town'],['住學院宿舍','lives in the academy dorms'],['在新城邊緣租了一間小閣樓','rents a small attic on the edge of the new town'],['住在家裡店面的樓上','lives above the family shop']],
+    r:[['住在高地的家族宅邸','lives in the family house on the heights'],['住在新城的磚造洋房','lives in a brick townhouse in the new town'],['為了清靜住學院宿舍','lives in the academy dorms for some peace and quiet']]
+  },
+  work:[['在河畔咖啡館打工','works at the Riverside Café'],['週末在蜜糖齒輪幫忙','helps at Honey Gear on weekends'],['在墨水街的印刷坊排字','sets type at a print shop on Ink Street'],['放學後回家幫忙家業','helps with the family business after class'],['替碼頭的帳房抄寫','copies ledgers for a quay counting house'],['瞞著家裡在舊貨街打工','secretly works on Curio Street without the family knowing'],['在渡鴉書屋整理舊書','sorts old books at the Raven Bookshop'],['在學院圖書館當助理','assists at the academy library'],['在大餐廳幫廚','helps in the Great Dining Hall kitchen'],['在學院收發室分信','sorts letters in the academy post room'],['替教授抄寫講義','copies lecture notes for a professor'],['在工坊棟整理工具','tidies tools in the workshop wing'],['在坡道升降機站賣票','sells tickets at the incline lift station'],['不打工','no job']],
+  study:[['獎學金生，必須保持前段名次','a scholarship student who must stay near the top'],['成績中段，考前總是熬夜','middle of the class, always cramming before exams'],['偏科，本科拔尖、共通課吊車尾','lopsided: top of the department, near the bottom in core classes'],['成績前段，是同學的筆記來源','near the top, and everyone borrows your notes'],['成績前段，家裡期望很高','near the top, with high hopes from the family'],['成績中段，不太在意名次','middle of the class and not too bothered'],['常翹課，卻總能低空飛過','skips class often yet always scrapes through']],
+  memory:[['幼時一起在舊石橋上看開閘節的燈船','watching the lantern boats from the Old Stone Bridge at the Floodgate Festival as children'],['小時候一起躲在韋恩布行的布堆裡，被大人找了一下午','hiding in the cloth bales at the Wayne shop as children while the grown-ups searched all afternoon'],['一起偷翻渡鴉書屋的書，被雨果先生抓個正著','sneaking through books at the Raven Bookshop and getting caught by Mr. Hugo'],['某年鐘聲夜互寄匿名信，卻一眼認出對方的筆跡','swapping anonymous letters one Night of Bells and recognizing each other’s handwriting at once'],['賽船節在河岸替同一隊加油，結果在人群裡走散','cheering the same crew at the Regatta and losing each other in the crowd'],['第一次一起看光影館的默片，你看到一半睡著了','your first silent film together at Lumière Hall, when you fell asleep halfway'],['兩人一起去鐘錶匠巷，取回那對成對的懷錶','going together to Clockmakers’ Lane to collect the paired watches'],['小時候在河岸撿到一隻受傷的鳥，一起照顧到牠飛走','finding a hurt bird by the river as children and caring for it until it flew away']]
+};
+var HEIGHT={m:[172,188],f:[155,172],n:[160,182]};
+
+/* ---------- fields ---------- */
+var F=[
+  {sec:'basic'},
+  {k:'name',req:1},{k:'nick'},{k:'gender',type:'sel',pool:'gender'},{k:'age',fixed:1},
+  {k:'status',type:'sel',pool:'status',req:1},{k:'family'},
+  {sec:'looks'},
+  {k:'height'},{k:'hair'},{k:'eyes'},{k:'skin'},{k:'build'},{k:'mark'},
+  {sec:'heart'},
+  {k:'traits'},{k:'likes'},{k:'dislikes'},{k:'scent'},
+  {sec:'school'},
+  {k:'dept',type:'sel',pool:'dept',req:1},{k:'club',type:'sel',pool:'club'},{k:'clubOwn',list:'club'},{k:'electives'},
+  {sec:'bond'},
+  {k:'watch',hint:1},{k:'home'},{k:'work'},{k:'study'},{k:'memory',area:1},{k:'other',free:1,hint:1,area:1}
+];
+
+var lang='zh';
+try{ if(localStorage.getItem('vpm-lang')==='en') lang='en'; }catch(e){}
+var S={};          /* key -> {make:function(lang)|null, text:string, locked:bool, idx:number(select)} */
+var form=document.getElementById('form');
+var $=function(id){return document.getElementById(id);};
+
+function rnd(n){return Math.floor(Math.random()*n);}
+function pick(a){return a[rnd(a.length)];}
+function pickN(a,n){var c=a.slice(),o=[];while(o.length!==n&&c.length){o.push(c.splice(rnd(c.length),1)[0]);}return o;}
+function L(){return lang==='zh'?0:1;}
+function gKey(){var g=S.gender&&S.gender.idx; if(g===0)return 'm'; if(g===1)return 'f'; return 'n';}
+function gBody(){var g=gKey(); return g==='n'?(Math.random()>.5?'m':'f'):g;}
+function sKey(){return S.status&&S.status.idx===1?'r':'c';}
+function join(parts){return parts.filter(function(x){return x;}).join(UI[lang].sep);}
+
+/* each roller returns a function of language, so a rolled line follows the language switch */
+var ROLL={
+  name:function(){var g=pick(P.given[gKey()]),s=pick(P.surname);S._nick=g;S._sur=s;
+    return function(l){return l?g[1]+' '+s[1]:g[0]+'・'+s[0];};},
+  nick:function(){var g=S._nick||pick(P.given[gKey()]),s=S._sur||pick(P.surname),z=g[0],a=z.charAt(0),e=z.charAt(z.length-1);
+    /* ways to shorten a name: the usual short form, the given name, a doubled first sound, 小/阿 + a sound, the surname, or a pun */
+    var o=[[g[2],g[3]],[z,g[1]],[a+a,g[3]],['小'+a,'Little '+g[3]],['阿'+e,g[3]],['小'+s[0].charAt(0),'Little '+s[1]]];
+    var pz=P.pun[z]||[];
+    var x=(pz.length&&rnd(3)===0)?pick(pz):pick(o);
+    return function(l){return x[l];};},
+  family:function(){var x=pick(P.family[sKey()]);return function(l){return x[l];};},
+  height:function(){var r=HEIGHT[gKey()],h=r[0]+rnd(r[1]-r[0]+1);return function(l){return h+(l?' cm':' 公分');};},
+  hair:function(){var b=gBody(),st=pick(P.hairStyle[b]),c=pick(P.hairColor);
+    return function(l){return l?st[1]+' '+c[1]+' hair':st[0].replace('{c}',c[0]);};},
+  eyes:function(){var x=pick(P.eyes);return function(l){return l?x[1]+' eyes':x[0]+'眼睛';};},
+  skin:function(){var x=pick(P.skin);return function(l){return l?x[1]+' skin':x[0]+'皮膚';};},
+  build:function(){var x=pick(P.build[gBody()]);return function(l){return l?x[1]+' build':x[0]+'身形';};},
+  mark:function(){var x=pick(P.mark);return function(l){return x[l];};},
+  traits:function(){var t=pickN(P.trait,3),q=pick(P.quirk);
+    return function(l){return join([t[0][l],t[1][l],t[2][l],q[l]]);};},
+  likes:function(){var x=pickN(P.prefs,3);S._likes=x;return function(l){return join(x.map(function(a){return a[l];}));};},
+  dislikes:function(){var lk=S.likes&&S.likes.make?(S._likes||[]):[];var x=pickN(P.prefs.filter(function(a){return lk.indexOf(a)<0;}),2);return function(l){return join(x.map(function(a){return a[l];}));};},
+  scent:function(){var x=pick(P.scent);return function(l){return x[l];};},
+  clubOwn:function(){var x=pick(P.clubIdea);return function(l){return x[l];};},
+  electives:function(){if(rnd(10)===0)return function(l){return UI[l?'en':'zh'].noElective;};
+    var x=pickN(P.elective,2);return function(l){return join(x.map(function(a){return a[l];}));};},
+  watch:function(){var x=pick(P.watch);return function(l){return x[l];};},
+  home:function(){var x=pick(P.home[sKey()]);return function(l){return x[l];};},
+  work:function(){var x=pick(P.work);return function(l){return x[l];};},
+  study:function(){var x=pick(P.study);return function(l){return x[l];};},
+  memory:function(){var x=pick(P.memory);return function(l){return x[l];};}
+};
+
+/* build the form */
+function mkIcon(cls,svg,title){var b=document.createElement('button');b.type='button';b.className='ic '+cls;b.innerHTML=svg;b.title=title;b.setAttribute('aria-label',title);return b;}
+var dl=document.createElement('datalist');dl.id='dl-club';document.body.appendChild(dl);
+
+F.forEach(function(f){
+  if(f.sec){var s=document.createElement('div');s.className='sec';s.innerHTML='<h2 data-sec="'+f.sec+'"></h2>';form.appendChild(s);f.el=s;return;}
+  var sec=form.lastChild;
+  S[f.k]={make:null,text:'',locked:false,idx:-1};
+  var row=document.createElement('div');row.className='row';
+  var lab=document.createElement('label');lab.htmlFor='f-'+f.k;row.appendChild(lab);
+  var inp;
+  if(f.type==='sel'){
+    inp=document.createElement('select');
+    inp.addEventListener('change',function(){S[f.k].idx=inp.selectedIndex-1;render();});
+  }else{
+    if(f.area){inp=document.createElement('textarea');inp.rows=1;}
+    else{inp=document.createElement('input');inp.type='text';inp.autocomplete='off';}
+    if(f.list)inp.setAttribute('list','dl-'+f.list);
+    if(f.fixed){inp.readOnly=true;}
+    inp.addEventListener('input',function(){S[f.k].make=null;S[f.k].text=inp.value;render();});
+    if(f.area)inp.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault();});
+  }
+  inp.id='f-'+f.k;row.appendChild(inp);
+  var dice=mkIcon('dice',ICON.dice,'');
+  var lock=mkIcon('lock',ICON.unlock,'');
+  if(f.fixed||f.free){dice.classList.add('blank');lock.classList.add('blank');}
+  dice.addEventListener('click',function(){roll(f.k);render();});
+  lock.addEventListener('click',function(){S[f.k].locked=!S[f.k].locked;lock.classList.toggle('on',S[f.k].locked);lock.innerHTML=S[f.k].locked?ICON.lock:ICON.unlock;});
+  row.appendChild(dice);row.appendChild(lock);
+  sec.appendChild(row);
+  if(f.hint){var h=document.createElement('div');h.className='hint';h.dataset.hint=f.k;sec.appendChild(h);}
+  f.inp=inp;f.lab=lab;f.dice=dice;f.lock=lock;f.row=row;
+});
+
+function roll(k){
+  var f=F.filter(function(x){return x.k===k;})[0];
+  if(f.type==='sel'){var n=P[f.pool].length;if(k==='club')n=3;S[k].idx=rnd(n);if(k==='gender'&&S[k].idx===2&&rnd(2))S[k].idx=rnd(2);return;}
+  if(ROLL[k]){S[k].make=ROLL[k]();}
+}
+function rollAll(){
+  /* order matters: gender and status shape the pools for the lines after them */
+  ['gender','status','dept','club'].forEach(function(k){if(!S[k].locked)roll(k);});
+  F.forEach(function(f){if(f.k&&!f.fixed&&!f.free&&f.type!=='sel'&&!S[f.k].locked){
+    if(f.k==='nick'&&S.name.locked&&S.name.make===null){S.nick.make=null;S.nick.text='';return;}
+    if(f.k==='clubOwn'&&S.club.idx!==3)return;
+    roll(f.k);}});
+  render();
+}
+function clearAll(){
+  F.forEach(function(f){if(f.k&&!f.fixed&&!S[f.k].locked){S[f.k].make=null;S[f.k].text='';S[f.k].idx=-1;}});
+  render();
+}
+function val(k){var s=S[k];if(s.make)return s.make(L());return s.text||'';}
+function selText(k,pool){var i=S[k].idx;return i>=0?P[pool][i][L()]:'';}
+
+/* the persona text, in Melting's recommended-profile order */
+function build(){
+  var u=UI[lang],o=u.out,lines=[],c=lang==='zh'?'：':': ';
+  function add(label,v,always){if(v||always)lines.push(label+c+(v||''));}
+  add(o.age,'20',1);
+  add(o.nick,val('nick'));
+  if(S.gender.idx!==2)add(o.gender,selText('gender','gender'));
+  var st=selText('status','status'),fm=val('family');
+  add(o.status,st+(fm?u.semi+u.fam+fm:''),1);
+  var looks=[val('height'),val('hair'),val('eyes'),val('skin'),val('build')].filter(Boolean).join(u.sep);
+  var mk=val('mark');
+  if(looks||mk)add(o.looks,looks+(looks&&mk?u.semi:'')+mk);
+  add(o.traits,val('traits'));
+  add(o.likes,val('likes'));
+  add(o.dislikes,val('dislikes'));
+  add(o.scent,val('scent'));
+  var dp=selText('dept','dept');
+  add(o.dept,u.deptPre+dp,1);
+  var cl=S.club.idx===3?val('clubOwn'):selText('club','club'),el=val('electives');
+  if(cl||el)add(o.club,[cl,el?(lang==='zh'&&el!==u.noElective?'選修'+el:(lang==='en'&&el!==u.noElective?'electives: '+el:el)):''].filter(Boolean).join(u.semi));
+  var w=val('watch');
+  add(o.watch,u.watchPre+(w?u.semi+w:''),1);
+  var bg=[val('home'),val('study')].filter(Boolean).join(u.semi);
+  add(o.bg,bg);
+  add(o.work,val('work'));
+  var m=val('memory');
+  add(o.memory,m);
+  add(o.other,val('other').trim());
+  return lines.join('\n');
+}
+
+function render(){
+  var u=UI[lang];
+  document.documentElement.lang=lang==='zh'?'zh-Hant':'en';
+  $('lang').textContent=lang==='zh'?'EN':'中';
+  document.querySelectorAll('[data-l]').forEach(function(a){a.querySelector('span').textContent=a.dataset.l==='site'?(lang==='zh'?'維倫官網':'Verlen'):(lang==='zh'?'百寶屋':'Eu’s Treasure Trove');});
+  $('t-title').textContent=u.title;$('t-sub').textContent=u.sub;(function(){var box=$('t-intro');box.innerHTML='';var p0=document.createElement('p');p0.textContent=u.intro[0];box.appendChild(p0);
+  var ol=document.createElement('ol');u.intro.slice(1).forEach(function(t){var li=document.createElement('li');
+    t.split('*').forEach(function(part,i){if(i)li.appendChild(Object.assign(document.createElement('b'),{textContent:'*'}));li.appendChild(document.createTextNode(part));});ol.appendChild(li);});
+  box.appendChild(ol);})();
+  $('rollAll').innerHTML=ICON.dice+'<span>'+u.rollAll+'</span>';$('clearAll').textContent=u.clear;
+  $('t-card').textContent=u.card;$('t-card2').textContent=u.card2;$('copyDesc').innerHTML=ICON.copy+'<span>'+u.copyDesc+'</span>';
+  $('t-note').textContent=u.note;
+  form.querySelectorAll('h2[data-sec]').forEach(function(h){var k=h.dataset.sec;h.innerHTML='';h.appendChild(document.createTextNode(u.sec[k]));var s=document.createElement('span');s.textContent=u.secEn[k];h.appendChild(s);});
+  form.querySelectorAll('[data-hint]').forEach(function(h){h.textContent=u.hint[h.dataset.hint]||'';});
+  dl.innerHTML='';P.clubIdea.forEach(function(c){var o=document.createElement('option');o.value=c[L()];dl.appendChild(o);});
+  F.forEach(function(f){
+    if(!f.k)return;
+    if(f.k==='clubOwn')f.row.style.display=S.club.idx===3?'':'none';
+    if(f.req)f.row.classList.toggle('miss',f.type==='sel'?S[f.k].idx<0:!val(f.k).trim());
+    f.lab.textContent=u.lab[f.k];
+    if(f.req){var b=document.createElement('b');b.textContent='*';f.lab.appendChild(b);}
+    f.dice.title=u.dice;f.dice.setAttribute('aria-label',u.dice);f.lock.title=u.lock;f.lock.setAttribute('aria-label',u.lock);
+    if(f.type==='sel'){
+      var sel=f.inp;sel.innerHTML='';var o0=document.createElement('option');o0.textContent=u.random==='（隨機）'?'— 請選擇 —':'— Choose —';sel.appendChild(o0);
+      P[f.pool].forEach(function(p){var o=document.createElement('option');o.textContent=p[L()];sel.appendChild(o);});
+      sel.selectedIndex=S[f.k].idx+1;
+    }else if(f.fixed){f.inp.value='20';}
+    else{
+      f.inp.placeholder=(u.ph[f.k])||'';
+      var v=S[f.k].make?S[f.k].make(L()):S[f.k].text;
+      if(document.activeElement!==f.inp)f.inp.value=v;
+    }
+  });
+  $('preview').textContent=build();
+  grow();
+  var ch=$('chips');ch.innerHTML='';
+  [[u.name,val('name')],[u.gender,selText('gender','gender')]].forEach(function(p){
+    if(!p[1])return;var c=document.createElement('span');c.className='chip';
+    var t=document.createElement('span');t.textContent=p[0]+(lang==='zh'?'：':': ')+p[1];c.appendChild(t);
+    var b=document.createElement('button');b.type='button';b.innerHTML=ICON.copy;b.title=u.copied;b.setAttribute('aria-label',p[0]);
+    b.addEventListener('click',function(){if(guard())copy(p[1]);});c.appendChild(b);ch.appendChild(c);
+  });
+}
+
+function missing(){return F.filter(function(f){return f.req&&(f.type==='sel'?S[f.k].idx<0:!val(f.k).trim());});}
+function guard(){var m=missing();if(!m.length)return true;
+  var t=$('toast');t.textContent=UI[lang].need+m.map(function(f){return UI[lang].lab[f.k];}).join(lang==='zh'?'、':', ');
+  t.classList.add('on','warn');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on','warn');},2200);
+  m[0].inp.focus();return false;}
+function grow(){form.querySelectorAll('textarea').forEach(function(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px';});}
+window.addEventListener('resize',grow);
+function toast(){var t=$('toast');t.classList.remove('warn');t.textContent=UI[lang].copied;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},1400);}
+function copy(text){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(toast,function(){fallback(text);});}
+  else fallback(text);
+}
+function fallback(text){var a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast();}catch(e){}a.remove();}
+
+$('lang').addEventListener('click',function(){lang=lang==='zh'?'en':'zh';try{localStorage.setItem('vpm-lang',lang);}catch(e){}render();});
+$('rollAll').addEventListener('click',rollAll);
+$('clearAll').addEventListener('click',clearAll);
+$('copyDesc').addEventListener('click',function(){if(guard())copy(build());});
+
+rollAll();
+})();
+</script>
+</body>
+</html>
