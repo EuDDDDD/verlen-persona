@@ -97,7 +97,9 @@ h1{font-weight:600;font-size:30px;line-height:40px;margin:0;color:var(--gold);le
 .chip svg{width:16px;height:16px}
 pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15px;line-height:25px;color:var(--ink);
   max-height:520px;overflow:auto}
-.card-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.card-foot{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:12px}
+.card-foot .btn.chat{background:transparent;color:var(--ink);border:1px solid var(--ink);text-decoration:none}
+.card-foot .btn.chat:hover{background:rgba(59,44,26,.08)}
 .card-foot .btn{background:var(--ink);color:var(--paper)}
 .card-foot .btn:hover{background:#4D3B26}
 .note{color:var(--gray2);font-size:13px;line-height:20px;margin:12px 4px 0}
@@ -151,7 +153,7 @@ footer{text-align:center;color:var(--gray2);font-size:13px;line-height:20px;marg
         <div class="card-top"><b id="t-card"></b><i id="t-card2"></i></div>
         <div class="chips" id="chips"></div>
         <pre id="preview"></pre>
-        <div class="card-foot"><button class="btn" id="copyDesc" type="button"></button></div>
+        <div class="card-foot"><a class="btn chat" id="goChat" href="https://melting.chat/zh-TW/app/users/Qx0ZBx_BgXpQ" target="_blank" rel="noopener"></a><button class="btn" id="copyDesc" type="button"></button></div>
       </div>
       <p class="note" id="t-note"></p>
     </div>
@@ -178,7 +180,7 @@ var UI={
   zh:{title:'✦ 維倫人設產生器 ✦',sub:'— Verlen Persona Maker',
     intro:['你是河鐘學院的四年級生，也是格雷・韋恩的青梅竹馬。','每一欄都能抽選，也能自己改寫。','鎖上的欄位，按「全部抽選」時不會變。','標 * 的欄位必填；其他欄位留空或刪掉，就不會寫進人設。'],
     need:'請先填寫：',
-    rollAll:'全部抽選',clear:'清空',card:'人設預覽',card2:'可直接貼進 Melting AI',copyDesc:'複製描述',
+    rollAll:'全部抽選',clear:'清空',card:'人設預覽',card2:'可直接貼進人設',copyDesc:'複製描述',goChat:'去聊天',
     note:'Melting 的「名稱」「性別」各自是一個欄位，按上方小標籤就能分開複製；其餘內容貼進「描述」。',
     copied:'已複製',dice:'抽選這一欄',lock:'鎖住這一欄',name:'名稱',gender:'性別',random:'（隨機）',
     sec:{basic:'基本資料',looks:'外貌',heart:'個性與喜好',school:'學院生活',bond:'背景與回憶'},
@@ -193,7 +195,7 @@ var UI={
   en:{title:'✦ Verlen Persona Maker ✦',sub:'— 維倫人設產生器',
     intro:['You are a fourth-year at Riverbell Academy and Grey Wayne’s childhood friend.','Roll any line or write your own.','Locked lines stay put when you roll everything.','Fields marked * are required; any other field left empty is simply left out of the persona.'],
     need:'Please fill in: ',
-    rollAll:'Roll everything',clear:'Clear',card:'Preview',card2:'Ready to paste into Melting AI',copyDesc:'Copy description',
+    rollAll:'Roll everything',clear:'Clear',card:'Preview',card2:'Ready to paste as your persona',copyDesc:'Copy description',goChat:'Go chat',
     note:'Melting AI keeps Name and Gender in their own fields; tap the small tags above to copy them separately, and paste the rest into Description.',
     copied:'Copied',dice:'Roll this line',lock:'Lock this line',name:'Name',gender:'Gender',random:'(random)',
     sec:{basic:'Basics',looks:'Looks',heart:'Personality',school:'Academy',bond:'Background'},
@@ -423,6 +425,7 @@ function render(){
   box.appendChild(ol);})();
   $('rollAll').innerHTML=ICON.dice+'<span>'+u.rollAll+'</span>';$('clearAll').textContent=u.clear;
   $('t-card').textContent=u.card;$('t-card2').textContent=u.card2;$('copyDesc').innerHTML=ICON.copy+'<span>'+u.copyDesc+'</span>';
+  $('goChat').innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg><span>'+u.goChat+'</span>';
   $('t-note').textContent=u.note;
   form.querySelectorAll('h2[data-sec]').forEach(function(h){var k=h.dataset.sec;h.innerHTML='';h.appendChild(document.createTextNode(u.sec[k]));var s=document.createElement('span');s.textContent=u.secEn[k];h.appendChild(s);});
   form.querySelectorAll('[data-hint]').forEach(function(h){h.textContent=u.hint[h.dataset.hint]||'';});
